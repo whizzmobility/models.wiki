@@ -15,8 +15,10 @@
 - build_inputs is in multitask.base_trainer
   - called on orbit.utils.make_distributed_dataset
   - returns tf.data.Dataset
-- build_metrics is in multitask.base_trainer
+- build_metrics is based on respective tasks
   - called on train_loop_begin/end (record values), step_fn (update metrics and logs in train_step)
   - returns tf.keras.metrics.Metric
-- build_losses is dependent on labels and outputs are in respective tasks.train_steps
+- build_losses is based on respective tasks
+  - called on tasks.train_steps
+  - train_steps returns logs["loss"] which is used to track total loss in trainer (interleaving)
 - train_step uses model, optimizer and metrics supplied in params
